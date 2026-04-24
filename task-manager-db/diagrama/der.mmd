@@ -1,0 +1,28 @@
+erDiagram
+    USUARIOS {
+        serial id_usuario PK
+        varchar(100) nome
+        varchar(150) email
+        varchar(255) senha
+        timestamp data_cadastro
+    }
+
+    CATEGORIAS {
+        serial id_categoria PK
+        varchar(80) nome
+        text descricao
+    }
+
+    TAREFAS {
+        serial id_tarefa PK
+        varchar(200) titulo
+        text descricao
+        varchar(20) status
+        timestamp data_criacao
+        date data_vencimento
+        int id_usuario FK
+        int id_categoria FK
+    }
+
+    USUARIOS ||--o{ TAREFAS : "possui"
+    CATEGORIAS ||--o{ TAREFAS : "classifica"
